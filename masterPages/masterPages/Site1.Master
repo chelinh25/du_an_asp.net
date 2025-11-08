@@ -1,0 +1,51 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site1.master.cs" Inherits="masterPages.Site1" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title></title>
+    <link href="StyleSheet1.css" rel="stylesheet" />
+    <link href="product.css" rel="stylesheet" />
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <header>
+            <asp:HyperLink ID="HyperLink1" runat="server" CssClass="logo">
+                <asp:Image ID="Image1" runat="server" ImageUrl="./img/logo.png" />
+            </asp:HyperLink>
+            <nav>
+                <asp:HyperLink ID="HyperLink2" runat="server" NavigateUrl="~/Home.aspx">Trang chủ</asp:HyperLink>
+                <asp:HyperLink ID="HyperLink3" runat="server" NavigateUrl="~/service.aspx">Dịch vụ</asp:HyperLink>
+                <asp:HyperLink ID="HyperLink4" runat="server" NavigateUrl="~/product.aspx">Sản phẩm</asp:HyperLink>
+                <asp:HyperLink ID="HyperLink5" runat="server" NavigateUrl="~/news.aspx">Tin tức</asp:HyperLink>
+                <asp:HyperLink ID="HyperLink6" runat="server" NavigateUrl="~/contact.aspx">Liên hệ</asp:HyperLink>
+            </nav>
+        </header>
+        <div class="banner"></div>
+        <section>
+            <div class="sidebar">
+                <asp:DataList ID="DataList1" runat="server">
+                    <ItemTemplate>
+                        <asp:LinkButton ID="LinkButton1" runat="server" Text='<%# Eval("tenloai") %>' CommandArgument='<%# Eval("maloai") %>' OnClick="LinkButton1_Click"></asp:LinkButton>
+                    </ItemTemplate>
+                </asp:DataList>
+            </div>
+            <div class="right">
+                <div class="breadcrum">
+                    <marquee>Tuần lể khuyến mãi vàng</marquee>
+                </div>
+                <div class="content">
+                    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                    </asp:ContentPlaceHolder>
+                </div>
+            </div>
+        </section>
+        <footer>
+            Chế Linh
+        </footer>       
+    </form>
+</body>
+</html>
